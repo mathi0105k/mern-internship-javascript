@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern To-Do App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen p-6">
+  <main class="max-w-md mx-auto border rounded-lg p-6 space-y-4">
+    <h1 class="text-2xl font-bold">My Tasks</h1>
+    <form id="taskForm" class="flex gap-2">
+      <input id="taskInput" class="flex-1 border rounded p-2"
+        placeholder="New task" aria-label="New task" required>
+      <button type="submit" class="border rounded px-4">Add</button>
+    </form>
+    <ul id="taskList" class="space-y-2"></ul>
+    <p id="summary" class="text-sm"></p>
+  </main>
+
+  <script>
+    const form = document.querySelector("#taskForm");
+    const input = document.querySelector("#taskInput");
+    const list = document.querySelector("#taskList");
+    const summary = document.querySelector("#summary");
+
+    let tasks = JSON.parse(localStorage.getItem("tasks") ?? "[]");
+
+    function save() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function render() {
+      list.innerHTML = "";
+      tasks.forEach(task => {
+        const li = document.createElement("li");
+        li.className = "flex items-center gap-2 border rounded p-2";
+        li.dataset.id = task.id;
+
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = task.done;
+
+        const text = document.createElement("span");
+        text.textContent = task.title;
+        text.className = task.done ? "flex-1 line-through" : "flex-1";
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "text-sm underline";
+
+        li.append(box, text, del);
+        list.append(li);
+      });
+
+      const pending = tasks.filter(t => !t.done).length;
+      summary.textContent = `Pending tasks: ${pending}`;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const title = input.value.trim();
+      if (!title) return;
+
+      tasks.push({ id: Date.now(), title, done: false });
+      input.value = "";
+      save();
+      render();
+    });
+
+    list.addEventListener("click", event => {
+      const li = event.target.closest("li");
+      if (!li) return;
+      const id = Number(li.dataset.id);
+
+      if (event.target.matches("button")) {
+        tasks = tasks.filter(t => t.id !== id);
+      } else if (event.target.matches("input")) {
+        tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      } else {
+        return;
+      }
+
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
