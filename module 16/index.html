@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module 16 - Web Storage (localStorage &amp; sessionStorage)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    input, button { padding: 0.5rem; margin-right: 0.5rem; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Module 16: Web Storage</h1>
+  <p>Intern: <strong>Mathivana M A</strong> | Sri Sairam Engineering College, Chennai</p>
+
+  <div class="card">
+    <h3>1. Persistent Note (localStorage)</h3>
+    <input type="text" id="noteInput" placeholder="Enter a note to persist..." />
+    <button id="saveNoteBtn">Save Note</button>
+    <button id="clearNoteBtn">Clear</button>
+    <p id="savedNoteDisplay">No saved note yet.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Session Visit Counter (sessionStorage)</h3>
+    <p id="visitCountDisplay"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
